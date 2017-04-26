@@ -24,8 +24,6 @@ function deref {
 
 ARCH=X86
 APP_NAME_X86=Calc.exe
-APP_NAME_MACOS=Calc.app
-APP_NAME_LINUX=Calc
 deref APP_NAME_${ARCH} # Outputs: Calc.exe
 ```
 
