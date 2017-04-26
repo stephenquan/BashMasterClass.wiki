@@ -17,7 +17,7 @@ APP_NAME_LINUX=Calc
 APP_NAME=${!APP_NAME_${ARCH}} # Error, but, we would want it to be Calc.exe
 ```
 
-The error `${!APP_NAME_${ARCH}}: bad substitution` occurs because Bash's indirection syntax expects everything following the exclamation point to be exactly the name of the variable itself. However, you can work around this limitation. An interesting feature, however, the Bash's indirection syntax will also work on special argument variables, such as $1, $2, etc. Putting this together, we can come up with a Bash `deref` function:
+The error ${!APP_NAME_${ARCH}}: bad substitution occurs because Bash's indirection syntax expects everything following the exclamation point to be the variable name only. However, you can work around this limitation because Bash's indirection syntax works on argument variables (i.e. $1, $2, etc.) within a Bash function:
 
 ```bash
 function deref {
