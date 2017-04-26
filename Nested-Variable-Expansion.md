@@ -7,13 +7,11 @@ echo ${VARIABLE} # Outputs: aa
 echo ${!VARIABLE} # Outputs: bb
 ```
 
-Whilst this is already cool, we often want to go further and come up with more sophisticated expansion, for example, it would be cool if we could do something like this:
+Whilst already cool, we often want a deeper expansion, for example:
 
 ```bash
 ARCH=X86
 APP_NAME_X86=Calc.exe
-APP_NAME_MACOS=Calc.app
-APP_NAME_LINUX=Calc
 APP_NAME=${!APP_NAME_${ARCH}} # Error, but, we would want it to be Calc.exe
 ```
 
